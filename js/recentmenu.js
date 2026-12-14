@@ -1,7 +1,8 @@
 (function($) {
   $(document)
     .on('crmLoad', '#civicrm-menu', function() {
-      if (CRM.vars && CRM.vars.recentmenu) {
+      // The item is missing from the menu if it was disabled or the user lacks its permission
+      if (CRM.vars && CRM.vars.recentmenu && CRM.menubar.getItem('recent_items')) {
         CRM.menubar.updateItem(CRM.vars.recentmenu);
       }
     })
